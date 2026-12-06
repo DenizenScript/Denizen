@@ -125,6 +125,9 @@ public class ItemScriptContainer extends ScriptContainer {
     //             # Groups are used to merge together similar recipes in the recipe book (in particular, multiple recipes for one item).
     //             # | Most recipes should exclude this key.
     //             group: my_custom_group
+    //             # Optionally specify the category for shaped shapeless recipes, as "building", "redstone", "equipment", or "misc". Defaults to "misc" if unspecified.
+    //             # | Only some recipes should have this key.
+    //             category: misc
     //             # You can optionally specify the quantity to output. The default is 1 (or whatever the item script's quantity is).
     //             # | Only some recipes should have this key.
     //             output_quantity: 4
@@ -153,8 +156,6 @@ public class ItemScriptContainer extends ScriptContainer {
     //        3:
     //            # Shapeless recipes take a list of input items.
     //            type: shapeless
-    //            # Optionally specify the shapeless category for shapeless recipes, as "building", "redstone", "equipment", or "misc". Defaults to "misc" if unspecified.
-    //            # | Only some recipes should have this key.
     //            category: misc
     //            input: ItemTag|...
     //        4:
