@@ -4,6 +4,7 @@ import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizen.paper.scripts.containers.DialogScriptContainer;
 import com.denizenscript.denizen.tags.BukkitTagContext;
 import com.denizenscript.denizen.utilities.Utilities;
+import com.denizenscript.denizencore.exceptions.InvalidArgumentsRuntimeException;
 import com.denizenscript.denizencore.objects.core.ScriptTag;
 import com.denizenscript.denizencore.scripts.ScriptEntry;
 import com.denizenscript.denizencore.scripts.commands.AbstractCommand;
@@ -72,24 +73,24 @@ public class DialogCommand extends AbstractCommand {
                                    @ArgName("per_player") boolean perPlayer) {
         if (targets == null) {
             if (!Utilities.entryHasPlayer(scriptEntry)) {
-                throw new IllegalArgumentException("Must specify target player(s).");
+                throw new InvalidArgumentsRuntimeException("Must specify target player(s).");
             }
             targets = List.of(Utilities.getEntryPlayer(scriptEntry));
         }
         switch (action) {
             case SHOW -> {
                 if (dialogScript == null) {
-                    throw new IllegalArgumentException("Must specify a dialog script name for 'show'.");
+                    throw new InvalidArgumentsRuntimeException("Must specify a dialog script name for 'show'.");
                 }
                 if (!(dialogScript.getContainer() instanceof DialogScriptContainer container)) {
-                    throw new IllegalArgumentException("Script '" + dialogScript.getName() + "' is not a dialog script container.");
+                    throw new InvalidArgumentsRuntimeException("Script '" + dialogScript.getName() + "' is not a dialog script container.");
                 }
                 Dialog dialog = null;
                 BukkitTagContext context = (BukkitTagContext) scriptEntry.getContext();
                 if (!perPlayer) {
                     dialog = container.buildDialog(context);
                     if (dialog == null) {
-                        throw new IllegalArgumentException("Failed to build dialog from script '" + dialogScript.getName() + "'.");
+                        throw new InvalidArgumentsRuntimeException("Failed to build dialog from script '" + dialogScript.getName() + "'.");
                     }
                 }
                 for (PlayerTag playerTag : targets) {
