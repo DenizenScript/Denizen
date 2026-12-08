@@ -1,4 +1,4 @@
-package com.denizenscript.denizen.nms.v26_3.helpers;
+package com.denizenscript.denizen.nms.v26_4.helpers;
 
 import com.denizenscript.denizen.nms.interfaces.EnchantmentHelper;
 

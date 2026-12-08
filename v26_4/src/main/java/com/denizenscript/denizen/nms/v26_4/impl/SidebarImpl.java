@@ -1,8 +1,8 @@
-package com.denizenscript.denizen.nms.v26_3.impl;
+package com.denizenscript.denizen.nms.v26_4.impl;
 
 import com.denizenscript.denizen.nms.abstracts.Sidebar;
-import com.denizenscript.denizen.nms.v26_3.Handler;
-import com.denizenscript.denizen.nms.v26_3.helpers.PacketHelperImpl;
+import com.denizenscript.denizen.nms.v26_4.Handler;
+import com.denizenscript.denizen.nms.v26_4.helpers.PacketHelperImpl;
 import com.denizenscript.denizen.utilities.FormattedTextHelper;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
 import net.md_5.bungee.api.ChatColor;

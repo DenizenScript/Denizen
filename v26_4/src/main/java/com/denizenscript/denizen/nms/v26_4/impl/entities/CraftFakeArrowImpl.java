@@ -1,4 +1,4 @@
-package com.denizenscript.denizen.nms.v26_3.impl.entities;
+package com.denizenscript.denizen.nms.v26_4.impl.entities;
 
 import com.denizenscript.denizen.nms.interfaces.FakeArrow;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
