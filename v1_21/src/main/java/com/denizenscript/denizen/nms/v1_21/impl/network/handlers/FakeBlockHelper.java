@@ -221,7 +221,7 @@ public class FakeBlockHelper {
                     int relativeY = SectionPos.sectionRelative(fakeBlock.location.getBlockY());
                     int relativeZ = SectionPos.sectionRelative(fakeBlock.location.getBlockZ());
                     BlockState oldState = states.get(relativeX, relativeY, relativeZ);
-                    BlockState newState = ((CraftBlockData) fakeBlock.material.getModernData()).getState();
+                    BlockState newState = getNMSState(fakeBlock);
                     short sectionRelativePos = SectionPos.sectionRelativePos(CraftLocation.toBlockPosition(fakeBlock.location));
                     offsets[blockIndex] = sectionRelativePos;
                     statesArr[blockIndex] = newState;
