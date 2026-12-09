@@ -51,7 +51,7 @@ public class FakeBlocksPacketHandlers {
         if (blocksBySection == null || blocksBySection.isEmpty()) {
             return chunkPacket;
         }
-        return FakeBlockHelper.handleMapChunkPacket(networkManager.player.getBukkitEntity().getWorld(), chunkPacket, chunkX, chunkZ, blocksBySection, map);
+        return FakeBlockHelper.handleMapChunkPacket(world, chunkPacket, chunkCoord, blocksBySection, map);
     }
 
     public static ClientboundSectionBlocksUpdatePacket processSectionBlocksUpdatePacket(DenizenNetworkManagerImpl networkManager, ClientboundSectionBlocksUpdatePacket sectionUpdatePacket) throws Throwable {

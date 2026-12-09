@@ -94,15 +94,15 @@ public class FakeBlockHelper {
         return false;
     }
 
-    public static Packet<ClientGamePacketListener> handleMapChunkPacket(World world, ClientboundLevelChunkWithLightPacket originalChunkPacket, int chunkX, int chunkZ, Int2ObjectMap<List<FakeBlock>> blocksBySection, FakeBlock.FakeBlockMap fakeBlockMap) throws Throwable {
+    public static Packet<ClientGamePacketListener> handleMapChunkPacket(World world, ClientboundLevelChunkWithLightPacket originalChunkPacket, ChunkCoordinate chunkCoord, Int2ObjectMap<List<FakeBlock>> blocksBySection, FakeBlock.FakeBlockMap fakeBlockMap) throws Throwable {
         ClientboundLevelChunkWithLightPacket copiedChunkPacket = DenizenNetworkManagerImpl.copyPacket(originalChunkPacket, ClientboundLevelChunkWithLightPacket.STREAM_CODEC);
         copyPacketPaperPatch(copiedChunkPacket);
-        // TODO pass coord?
-        boolean isNaturalLoad = !FakeBlock.scheduled.containsKey(new ChunkCoordinate(chunkX, chunkZ, world.getName()));
+        boolean isNaturalLoad = !FakeBlock.scheduled.containsKey(chunkCoord);
         // A list of ClientboundLevelChunkPacketData$BlockEntityInfo, every block entity in the chunk
         List<Object> blockEntities = (List<Object>) CHUNKDATA_BLOCK_ENTITIES.invokeExact(copiedChunkPacket.getChunkData());
         LocationTag location = new LocationTag(world, 0, 0, 0);
         ListIterator<Object> blockEntitiesIterator = blockEntities.listIterator();
+        int chunkX = chunkCoord.x, chunkZ = chunkCoord.z;
         // Clear every block entity being replaced by a fake block
         while (blockEntitiesIterator.hasNext()) {
             Object blockEnt = blockEntitiesIterator.next();

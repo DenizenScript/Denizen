@@ -81,7 +81,11 @@ public class FakeBlock {
         if (chunkMap == null) {
             return null;
         }
-        List<FakeBlock> blocks = new ArrayList<>();
+        int totalFakes = 0;
+        for (List<FakeBlock> perChunk : chunkMap.values()) {
+            totalFakes += perChunk.size();
+        }
+        List<FakeBlock> blocks = new ArrayList<>(totalFakes);
         chunkMap.values().forEach(blocks::addAll);
         return blocks;
     }
@@ -92,8 +96,6 @@ public class FakeBlock {
     public final int sectionY;
     public MaterialTag material;
     public BukkitTask currentTask = null;
-    public int lastBlockLight = -1;
-    public int lastSkyLight = -1;
 
     private FakeBlock(PlayerTag player, LocationTag location) {
         this.player = player;
