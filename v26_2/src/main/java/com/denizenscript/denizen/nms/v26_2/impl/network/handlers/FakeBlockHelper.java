@@ -33,7 +33,10 @@ import org.bukkit.craftbukkit.block.data.CraftBlockData;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Field;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.List;
+import java.util.ListIterator;
 
 public class FakeBlockHelper {
 
@@ -82,7 +85,7 @@ public class FakeBlockHelper {
             return false;
         }
         // Sometimes Mojang sends "0" for every block instead of an empty layer??
-        // Reproduction: fully underground chunk section, place a single torch & fake block, reload chunk
+        // Reproduction: fully underground chunk section, place & break a single light source, place a fake block, reload chunk
         for (byte value : lightData.getData()) {
             if (value != 0) {
                 return true;
@@ -142,6 +145,7 @@ public class FakeBlockHelper {
             // The light data counts up from 0 instead of minChunkY, and has a buffer of 1 extra section above and below the world (hence + 1)
             int lightingIndex = chunkY - minChunkY + 1;
             boolean hasBlockLight = blockLightMask.get(lightingIndex), hasSkyLight = skyLightMask.get(lightingIndex);
+            // Cache this check, as #hasLight would be called twice for the sky layer
             boolean hasEffectiveSkyLight = false;
             if (fakeBlocksInSection != null) {
                 List<ShortObjectPair<BlockState>> lightPatch = new ArrayList<>();
@@ -150,7 +154,7 @@ public class FakeBlockHelper {
                 Debug.log("Has block light: " + hasBlockLight);
                 Debug.log("Has sky light: " + hasSkyLight);
                 // Chunk packets schedule light updates for the next render tick, delete all lighting data for these sections so that they don't get scheduled and override the lighting from the fake block patches
-                // Clears both the "has light" mask and the "has no light" mask to make this section effectively non-existent
+                // Clears both the "has light" mask and the "has no light" mask to stop this section's light data from processing
                 if (hasSkyLight) {
                     skyLightMask.clear(lightingIndex);
                     skyLayer = new DataLayer(lightData.getSkyUpdates().remove(skyLitSections));
@@ -189,7 +193,8 @@ public class FakeBlockHelper {
                 Debug.log("Post has sky light: " + skyLightMask.get(lightingIndex));
                 Debug.log("--------------");
                 // We're removing lighting data to allow lighting from the fake block patches, but that means we need to make the client update lighting for the real blocks in the section too (where needed)
-                if (hasLight(blockLayer) || hasEffectiveSkyLight) {
+                boolean hasEffectiveBlockLight = hasLight(blockLayer);
+                if (hasEffectiveBlockLight || hasEffectiveSkyLight) {
                     for (int x = 0; x < 16; x++) {
                         for (int y = 0; y < 16; y++) {
                             for (int z = 0; z < 16; z++) {
@@ -200,7 +205,7 @@ public class FakeBlockHelper {
                                     continue;
                                 }
                                 // Solid blocks only need an update if they had any sort of lighting in the first place
-                                if (!isAir && (!hasLight(blockLayer) || blockLayer.get(x, y, z) == 0)) {
+                                if (!isAir && (!hasEffectiveBlockLight || blockLayer.get(x, y, z) == 0)) {
                                     continue;
                                 }
                                 // Based on SectionPos#sectionRelativePos
@@ -235,10 +240,6 @@ public class FakeBlockHelper {
                     short sectionRelativePos = SectionPos.sectionRelativePos(Handler.toBlockPos(fakeBlock.location));
                     offsets[blockIndex] = sectionRelativePos;
                     statesArr[blockIndex] = newState;
-//                    int maxLight = Math.max(
-//                            skyLayer != null ? skyLayer.get(relativeX, relativeY, relativeZ) : 0,
-//                            blockLayer != null ? blockLayer.get(relativeX, relativeY, relativeZ) : 0
-//                    );
                     if (!oldState.isAir()) {
                         if (oldState.getFluidState().isEmpty()) {
                             blockCount--;
@@ -247,9 +248,6 @@ public class FakeBlockHelper {
                             fluidCount--;
                         }
                         states.set(relativeX, relativeY, relativeZ, AIR);
-//                        if (maxLight <= 0 && !newState.isSolidRender()) {
-//                            lightPatch.add(ShortObjectPair.of(sectionRelativePos, MAX_LIGHT_BLOCK));
-//                        }
                     }
                 }
                 SectionPos sectionPos = SectionPos.of(chunkX, chunkY, chunkZ);
@@ -275,7 +273,7 @@ public class FakeBlockHelper {
             }
             newChunkData.writeShort(blockCount);
             newChunkData.writeShort(fluidCount);
-            // A section that has been cleared out seemingly carries more data than a section that never had anything (SimpleBitStorage vs ZeroBitStorage)
+            // A section that has been cleared out seemingly carries more data than a section that never had anything (empty SimpleBitStorage vs ZeroBitStorage)
             if (blockCount > 0 || fluidCount > 0) {
                 states.write(newChunkData);
             }
