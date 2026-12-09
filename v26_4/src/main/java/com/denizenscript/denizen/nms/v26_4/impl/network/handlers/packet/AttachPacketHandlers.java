@@ -110,9 +110,9 @@ public class AttachPacketHandlers {
                         }
                         else {
                             DELTA_PACKENT.set(pNew, new VecDelta.Linear(
-                                    (short) Mth.clamp(offX, Short.MIN_VALUE, Short.MAX_VALUE),
-                                    (short) Mth.clamp(offY, Short.MIN_VALUE, Short.MAX_VALUE),
-                                    (short) Mth.clamp(offZ, Short.MIN_VALUE, Short.MAX_VALUE)
+                                    (short) Mth.clampedLerp(offX, Short.MIN_VALUE, Short.MAX_VALUE),
+                                    (short) Mth.clampedLerp(offY, Short.MIN_VALUE, Short.MAX_VALUE),
+                                    (short) Mth.clampedLerp(offZ, Short.MIN_VALUE, Short.MAX_VALUE)
                             ));
                             if (isRotate) {
                                 YAW_PACKENT.setByte(pNew, EntityAttachmentHelper.compressAngle(yaw));

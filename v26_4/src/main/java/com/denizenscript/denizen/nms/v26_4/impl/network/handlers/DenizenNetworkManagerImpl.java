@@ -225,18 +225,18 @@ public class DenizenNetworkManagerImpl extends Connection {
     }
 
     @Override
-    public void initiateServerboundStatusConnection(String s, int i, ClientStatusPacketListener packetstatusoutlistener) {
-        oldManager.initiateServerboundStatusConnection(s, i, packetstatusoutlistener);
+    public void initiateServerboundStatusConnection(ServerConnectionDetails hostInfo, ClientStatusPacketListener packetstatusoutlistener) {
+        oldManager.initiateServerboundStatusConnection(hostInfo, packetstatusoutlistener);
     }
 
     @Override
-    public void initiateServerboundPlayConnection(String s, int i, ClientLoginPacketListener packetloginoutlistener) {
-        oldManager.initiateServerboundPlayConnection(s, i, packetloginoutlistener);
+    public void initiateServerboundPlayConnection(ServerConnectionDetails hostInfo, ClientLoginPacketListener packetloginoutlistener) {
+        oldManager.initiateServerboundPlayConnection(hostInfo, packetloginoutlistener);
     }
 
     @Override
-    public <S extends ServerboundPacketListener, C extends ClientboundPacketListener> void initiateServerboundPlayConnection(String s, int i, ProtocolInfo<S> protocolinfo, ProtocolInfo<C> protocolinfo1, C c0, boolean flag) {
-        oldManager.initiateServerboundPlayConnection(s, i, protocolinfo, protocolinfo1, c0, flag);
+    public <S extends ServerboundPacketListener, C extends ClientboundPacketListener> void initiateServerboundPlayConnection(ServerConnectionDetails hostInfo, ProtocolInfo<S> protocolinfo, ProtocolInfo<C> protocolinfo1, C c0, boolean flag) {
+        oldManager.initiateServerboundPlayConnection(hostInfo, protocolinfo, protocolinfo1, c0, flag);
     }
 
     @Override

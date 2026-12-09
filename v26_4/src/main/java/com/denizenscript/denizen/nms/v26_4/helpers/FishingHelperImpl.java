@@ -43,8 +43,8 @@ public class FishingHelperImpl implements FishingHelper {
                 float f1 = 0.1F - i * 0.025F - (float) j * 0.01F;
                 float f2 = 0.05F + i * 0.01F - (float) j * 0.01F;
 
-                f1 = Mth.clamp(f1, 0.0F, 1.0F);
-                f2 = Mth.clamp(f2, 0.0F, 1.0F);
+                f1 = Mth.clampedLerp(f1, 0.0F, 1.0F);
+                f2 = Mth.clampedLerp(f2, 0.0F, 1.0F);
                 if (f < f1) {
                     yield catchRandomJunk(nmsHook);
                 }

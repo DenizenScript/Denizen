@@ -223,7 +223,7 @@ public class BlockHelperImpl implements BlockHelper {
             return 0;
         }
         return blockType.getExpDrop(getNMSState(block), ((CraftBlock) block).getCraftWorld().getHandle(), ((CraftBlock) block).getPosition(),
-                item == null ? null : CraftItemStack.asNMSCopy(item), true);
+                item == null ? null : CraftItemStack.asNMSCopy(item), true, null);
     }
 
     @Override

@@ -74,7 +74,7 @@ public class ImprovedOfflinePlayerImpl extends ImprovedOfflinePlayer {
     public static ServerPlayer getFakeNmsPlayer() {
         if (fakeNmsPlayer == null) {
             MinecraftServer server = ((CraftServer)Bukkit.getServer()).getServer();
-            World world = Bukkit.getWorlds().getFirst();
+            World world = Bukkit.getWorlds().get(0);
             GameProfile fakeProfile = new GameProfile(new UUID(0, 0xABC123), "fakeplayer");
             ClientInformation fakeClientInfo = new ClientInformation("en", 0, ChatVisiblity.HIDDEN, false, 0, HumanoidArm.LEFT, true, false, ParticleStatus.MINIMAL);
             fakeNmsPlayer = new ServerPlayer(server, ((CraftWorld) world).getHandle(), fakeProfile, fakeClientInfo);
