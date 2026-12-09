@@ -72,6 +72,7 @@ public class FakeBlock {
         return map.byLocation.get(location);
     }
 
+    // TODO: once 1.21 is the minimum supported version, remove this
     public static List<FakeBlock> getFakeBlocksFor(UUID id, ChunkCoordinate chunkCoord) {
         FakeBlockMap map = blocks.get(id);
         if (map == null) {
