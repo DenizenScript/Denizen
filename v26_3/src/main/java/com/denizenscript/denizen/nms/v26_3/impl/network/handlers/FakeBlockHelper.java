@@ -149,19 +149,13 @@ public class FakeBlockHelper {
             boolean hasEffectiveSkyLight = false;
             if (fakeBlocksInSection != null) {
                 List<ShortObjectPair<BlockState>> lightPatch = new ArrayList<>();
-                DataLayer blockLayer = null, skyLayer = null;
-                Debug.log("--------------");
-                Debug.log("Has block light: " + hasBlockLight);
-                Debug.log("Has sky light: " + hasSkyLight);
+                DataLayer blockLayer = null, skyLayer;
                 // Chunk packets schedule light updates for the next render tick, delete all lighting data for these sections so that they don't get scheduled and override the lighting from the fake block patches
                 // Clears both the "has light" mask and the "has no light" mask to stop this section's light data from processing
                 if (hasSkyLight) {
                     skyLightMask.clear(lightingIndex);
                     skyLayer = new DataLayer(lightData.skyUpdates().remove(skyLitSections));
                     hasSkyLight = false;
-                    if (!hadFirstSkyLight) {
-                        Debug.log(">>> Found first sky light");
-                    }
                     hasEffectiveSkyLight = hasLight(skyLayer);
                     if (hasEffectiveSkyLight) {
                         hadFirstSkyLight = true;
@@ -181,7 +175,6 @@ public class FakeBlockHelper {
                 // On natural loads the client is receiving the chunk for the first time and has no lighting data for the world around it, making generating lighting for the fake block patches impossible
                 // Provide best-effort dark/bright lights on first load based on whether we've reached the first sky lit section
                 if (isNaturalLoad) {
-                    Debug.log(">>> Adding " + (hadFirstSkyLight ? "bright" : "dark") + " sky light");
                     byte[] newLightData = hadFirstSkyLight ? MAX_LIGHT_SECTION : MIN_LIGHT_SECTION;
                     lightData.skyUpdates().add(skyLitSections, newLightData);
                     skyLightMask.set(lightingIndex);
@@ -189,9 +182,6 @@ public class FakeBlockHelper {
                     hasEffectiveSkyLight = hadFirstSkyLight;
                     skyLayer = new DataLayer(newLightData);
                 }
-                Debug.log("Post has block light: " + blockLightMask.get(lightingIndex));
-                Debug.log("Post has sky light: " + skyLightMask.get(lightingIndex));
-                Debug.log("--------------");
                 // We're removing lighting data to allow lighting from the fake block patches, but that means we need to make the client update lighting for the real blocks in the section too (where needed)
                 boolean hasEffectiveBlockLight = hasLight(blockLayer);
                 if (hasEffectiveBlockLight || hasEffectiveSkyLight) {

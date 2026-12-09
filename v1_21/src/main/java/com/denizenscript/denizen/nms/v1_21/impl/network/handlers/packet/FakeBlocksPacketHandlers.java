@@ -52,21 +52,6 @@ public class FakeBlocksPacketHandlers {
             return chunkPacket;
         }
         return FakeBlockHelper.handleMapChunkPacket(networkManager.player.getBukkitEntity().getWorld(), chunkPacket, chunkX, chunkZ, blocksBySection, map);
-//        List<Packet<? super ClientGamePacketListener>> packets = new ArrayList<>(blocksBySection.size() + 1);
-//        packets.add(mappedPacket);
-//        for (Int2ObjectMap.Entry<List<FakeBlock>> entry : blocksBySection.int2ObjectEntrySet()) {
-//            List<FakeBlock> fakeBlocks = entry.getValue();
-//            int size = fakeBlocks.size();
-//            short[] offsets = new short[size];
-//            BlockState[] states = new BlockState[size];
-//            for (int i = 0; i < size; i++) {
-//                FakeBlock fakeBlock = fakeBlocks.get(i);
-//                offsets[i] = SectionPos.sectionRelativePos(CraftLocation.toBlockPosition(fakeBlock.location));
-//                states[i] = ((CraftBlockData) fakeBlock.material.getModernData()).getState();
-//            }
-//            packets.add(new ClientboundSectionBlocksUpdatePacket(SectionPos.of(chunkX, entry.getIntKey(), chunkZ), new ShortArraySet(offsets), states));
-//        }
-//        return new ClientboundBundlePacket(packets);
     }
 
     public static ClientboundSectionBlocksUpdatePacket processSectionBlocksUpdatePacket(DenizenNetworkManagerImpl networkManager, ClientboundSectionBlocksUpdatePacket sectionUpdatePacket) throws Throwable {
