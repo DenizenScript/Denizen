@@ -325,7 +325,7 @@ public class Handler extends NMSHandler {
     public BiomeNMS getBiomeAt(Block block) {
         // Based on CraftWorld source
         ServerLevel level = ((CraftWorld) block.getWorld()).getHandle();
-        Holder<Biome> biome = level.getUncachedBiome(block.getX() >> 2, block.getY() >> 2, block.getZ() >> 2);
+        Holder<Biome> biome = level.getBiome(block.getX() >> 2, block.getY() >> 2, block.getZ() >> 2);
         Identifier key = level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(biome.value());
         return new BiomeNMSImpl(level, CraftNamespacedKey.fromMinecraft(key));
     }

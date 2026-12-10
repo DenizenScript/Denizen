@@ -203,7 +203,7 @@ public class ItemHelperImpl extends ItemHelper {
         if (!material.isFuel()) {
             return null;
         }
-        ServerLevel level = ((CraftWorld) Bukkit.getWorlds().get(0)).getHandle();
+        ServerLevel level = ((CraftWorld) Bukkit.getWorlds().getFirst()).getHandle();
         LootContext lootContext = new LootContext.Builder(new LootParams.Builder(level).create(LootContextParamSets.EMPTY)).create(Optional.empty());
         return CraftItemType.bukkitToMinecraft(material).components().get(DataComponents.COOKING_FUEL).burnTime().get(lootContext, 0);
     }
