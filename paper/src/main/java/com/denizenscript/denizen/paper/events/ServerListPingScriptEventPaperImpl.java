@@ -70,6 +70,17 @@ public class ServerListPingScriptEventPaperImpl extends ListPingScriptEvent {
             ListedPlayersEditor.setListedPlayerInfo(evt.getEvent(), text);
             return true;
         });
+        this.<ServerListPingScriptEventPaperImpl, ElementTag>registerOptionalDetermination("player_count", ElementTag.class, (evt, context, input) -> {
+            if (!CoreConfiguration.allowRestrictedActions) {
+                Debug.echoError("Cannot use 'player_count' in list ping event: 'Allow restricted actions' is disabled in Denizen config.yml.");
+                return false;
+            }
+            if (input.isInt()) {
+                evt.getEvent().setNumPlayers(input.asInt());
+                return true;
+            }
+            return false;
+        });
     }
 
     public PaperServerListPingEvent getEvent() {
@@ -86,7 +97,18 @@ public class ServerListPingScriptEventPaperImpl extends ListPingScriptEvent {
         }
 
         public static void excludeListedPlayers(PaperServerListPingEvent event, Set<UUID> exclude) {
-            event.getListedPlayers().removeIf(listedPlayerInfo -> exclude.contains(listedPlayerInfo.id()));
+            int size = event.getListedPlayers().size();
+            final int[] counter = new int[1];
+            event.getListedPlayers().removeIf(listedPlayerInfo -> { // TODO: This should probably be a normal loop not a lambda
+                if (exclude.contains(listedPlayerInfo.id())) {
+                    counter[0]++;
+                    return true;
+                }
+                return false;
+            });
+            if (size == event.getNumPlayers()) {
+                event.setNumPlayers(event.getNumPlayers() - counter[0]);
+            }
         }
     }
 
