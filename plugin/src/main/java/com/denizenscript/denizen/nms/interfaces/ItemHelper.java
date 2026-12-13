@@ -40,6 +40,8 @@ public abstract class ItemHelper {
 
     public abstract void registerShapelessRecipe(String keyName, String group, ItemStack result, List<ItemStack[]> ingredients, boolean[] exact, String category);
 
+    public abstract void registerShapedRecipe(ShapedRecipe recipe);
+
     public abstract void setShapedRecipeIngredient(ShapedRecipe recipe, char c, ItemStack[] item, boolean exact);
 
     public abstract String getJsonString(ItemStack itemStack);
@@ -199,8 +201,5 @@ public abstract class ItemHelper {
     }
 
     public void removeRecipes(List<NamespacedKey> keys) {
-    }
-
-    public void registerOtherRecipe(org.bukkit.inventory.Recipe recipe) {
     }
 }

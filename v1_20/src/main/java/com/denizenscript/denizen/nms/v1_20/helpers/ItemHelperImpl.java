@@ -68,9 +68,7 @@ import org.bukkit.craftbukkit.v1_20_R4.CraftServer;
 import org.bukkit.craftbukkit.v1_20_R4.CraftWorld;
 import org.bukkit.craftbukkit.v1_20_R4.block.data.CraftBlockData;
 import org.bukkit.craftbukkit.v1_20_R4.entity.CraftPlayer;
-import org.bukkit.craftbukkit.v1_20_R4.inventory.CraftInventoryPlayer;
-import org.bukkit.craftbukkit.v1_20_R4.inventory.CraftItemStack;
-import org.bukkit.craftbukkit.v1_20_R4.inventory.CraftRecipe;
+import org.bukkit.craftbukkit.v1_20_R4.inventory.*;
 import org.bukkit.craftbukkit.v1_20_R4.map.CraftMapView;
 import org.bukkit.craftbukkit.v1_20_R4.util.CraftMagicNumbers;
 import org.bukkit.craftbukkit.v1_20_R4.util.CraftNamespacedKey;
@@ -190,10 +188,14 @@ public class ItemHelperImpl extends ItemHelper {
         for (int i = 0; i < ingredients.size(); i++) {
             ingredientList.add(itemArrayToRecipe(ingredients.get(i), exact[i]));
         }
-        // TODO: 1.19.3: Add support for choosing a CraftingBookCategory
         ShapelessRecipe recipe = new ShapelessRecipe(group, categoryValue, CraftItemStack.asNMSCopy(result), NonNullList.of(null, ingredientList.toArray(new Ingredient[0])));
         RecipeHolder<ShapelessRecipe> holder = new RecipeHolder<>(key, recipe);
         ((CraftServer) Bukkit.getServer()).getServer().getRecipeManager().addRecipe(holder);
+    }
+
+    @Override
+    public void registerShapedRecipe(ShapedRecipe recipe) {
+        CraftShapedRecipe.fromBukkitRecipe(recipe).addToCraftingManager();
     }
 
     @Override

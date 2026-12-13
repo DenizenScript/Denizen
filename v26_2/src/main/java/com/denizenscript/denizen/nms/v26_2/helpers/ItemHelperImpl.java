@@ -87,8 +87,6 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.ShapedRecipe;
-import org.bukkit.inventory.SmithingTrimRecipe;
-import org.bukkit.inventory.TransmuteRecipe;
 import org.bukkit.map.MapView;
 
 import java.lang.invoke.MethodHandle;
@@ -288,50 +286,10 @@ public class ItemHelperImpl extends ItemHelper {
     public static final MethodHandle CRAFT_RECIPE_ADD_TO_MANAGER = Handler.reflectPaperRenamed(CraftRecipe.class, "addToCraftingManager", "addToRecipeManager");
 
     @Override
-    public void registerOtherRecipe(org.bukkit.inventory.Recipe recipe) {
-        // This method copied from Bukkit CraftServer source, just to bypass unwanted paper patch
-        CraftRecipe toAdd;
-        if (recipe instanceof CraftRecipe craft) {
-            toAdd = craft;
-        }
-        else if (recipe instanceof ShapedRecipe) {
-            toAdd = CraftShapedRecipe.fromBukkitRecipe((ShapedRecipe)recipe);
-        }
-        else if (recipe instanceof org.bukkit.inventory.ShapelessRecipe) {
-            toAdd = CraftShapelessRecipe.fromBukkitRecipe((org.bukkit.inventory.ShapelessRecipe)recipe);
-        }
-        else if (recipe instanceof FurnaceRecipe) {
-            toAdd = CraftFurnaceRecipe.fromBukkitRecipe((FurnaceRecipe)recipe);
-        }
-        else if (recipe instanceof org.bukkit.inventory.BlastingRecipe) {
-            toAdd = CraftBlastingRecipe.fromBukkitRecipe((org.bukkit.inventory.BlastingRecipe)recipe);
-        }
-        else if (recipe instanceof CampfireRecipe) {
-            toAdd = CraftCampfireRecipe.fromBukkitRecipe((CampfireRecipe)recipe);
-        }
-        else if (recipe instanceof org.bukkit.inventory.SmokingRecipe) {
-            toAdd = CraftSmokingRecipe.fromBukkitRecipe((org.bukkit.inventory.SmokingRecipe)recipe);
-        }
-        else if (recipe instanceof StonecuttingRecipe) {
-            toAdd = CraftStonecuttingRecipe.fromBukkitRecipe((StonecuttingRecipe)recipe);
-        }
-        else if (recipe instanceof org.bukkit.inventory.SmithingTransformRecipe) {
-            toAdd = CraftSmithingTransformRecipe.fromBukkitRecipe((org.bukkit.inventory.SmithingTransformRecipe)recipe);
-        }
-        else if (recipe instanceof org.bukkit.inventory.SmithingTrimRecipe) {
-            toAdd = CraftSmithingTrimRecipe.fromBukkitRecipe((SmithingTrimRecipe)recipe);
-        }
-        else {
-            if (!(recipe instanceof org.bukkit.inventory.TransmuteRecipe)) {
-                if (recipe instanceof ComplexRecipe) {
-                    throw new UnsupportedOperationException("Cannot add custom complex recipe");
-                }
-                return;
-            }
-            toAdd = CraftTransmuteRecipe.fromBukkitRecipe((TransmuteRecipe)recipe);
-        }
+    public void registerShapedRecipe(ShapedRecipe recipe) {
+        CraftRecipe nmsRecipe = CraftShapedRecipe.fromBukkitRecipe(recipe);
         try {
-            CRAFT_RECIPE_ADD_TO_MANAGER.invokeExact(toAdd);
+            CRAFT_RECIPE_ADD_TO_MANAGER.invokeExact(nmsRecipe);
         }
         catch (Throwable e) {
             Debug.echoError(e);
