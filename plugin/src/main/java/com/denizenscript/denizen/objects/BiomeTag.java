@@ -297,7 +297,7 @@ public class BiomeTag implements ObjectTag, Adjustable, FlaggableObject {
             // Generally <@link tag LocationTag.temperature> should be preferred, other than some special cases.
             // @example
             // # Gives the player water if they are standing in a warm location.
-            // - if <player.location.biome.temperature_at[<player.location]> > 0.5:
+            // - if <player.location.biome.temperature_at[<player.location>]> > 0.5:
             //   - give water_bucket
             // -->
             tagProcessor.registerTag(ElementTag.class, LocationTag.class, "temperature_at", (attribute, object, param) -> {
