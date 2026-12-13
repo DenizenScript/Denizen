@@ -10,7 +10,8 @@ public enum NMSVersion {
     v1_21("1.21"),
     v26_1("26.1"),
     v26_2("26.2"),
-    v26_3("26.3");
+    v26_3("26.3"),
+    v26_4("26.4");
 
     final String minecraftVersion;
 
