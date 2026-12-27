@@ -1,5 +1,6 @@
 package com.denizenscript.denizen.nms.v26_4.helpers;
 
+import com.denizenscript.denizen.Denizen;
 import com.denizenscript.denizen.nms.interfaces.BlockHelper;
 import com.denizenscript.denizen.nms.util.PlayerProfile;
 import com.denizenscript.denizen.nms.v26_4.Handler;
@@ -222,9 +223,24 @@ public class BlockHelperImpl implements BlockHelper {
         if (blockType == null) {
             return 0;
         }
-        return blockType.getExpDrop(getNMSState(block), ((CraftBlock) block).getCraftWorld().getHandle(), ((CraftBlock) block).getPosition(),
-                item == null ? null : CraftItemStack.asNMSCopy(item), true, null);
+        if (Denizen.supportsPaper) {
+            try {
+                GET_PAPER_EXP_DROP = ReflectionHelper.getMethodHandle(net.minecraft.world.level.block.Block.class, "getExpDrop",
+                        BlockState.class, ServerLevel.class, BlockPos.class, net.minecraft.world.item.ItemStack.class, boolean.class);
+                return (int) GET_PAPER_EXP_DROP.invoke(blockType, getNMSState(block), ((CraftBlock) block).getCraftWorld().getHandle(), ((CraftBlock) block).getPosition(), item != null ? CraftItemStack.asNMSCopy(item) : null, true);
+            }
+            catch (Throwable e) {
+                Debug.echoError(e);
+                return 0;
+            }
+        }
+        else {
+            return blockType.getExpDrop(getNMSState(block), ((CraftBlock) block).getCraftWorld().getHandle(),
+                    ((CraftBlock) block).getPosition(), item != null ? CraftItemStack.asNMSCopy(item) : null, true, null);
+        }
     }
+
+    public static MethodHandle GET_PAPER_EXP_DROP;
 
     @Override
     public void setSpawnerSpawnedType(CreatureSpawner spawner, EntityTag entity) {
