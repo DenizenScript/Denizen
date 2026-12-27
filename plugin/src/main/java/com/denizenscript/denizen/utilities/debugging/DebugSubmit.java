@@ -1,6 +1,8 @@
 package com.denizenscript.denizen.utilities.debugging;
 
 import com.denizenscript.denizen.Denizen;
+import com.denizenscript.denizen.nms.NMSHandler;
+import com.denizenscript.denizen.nms.NMSVersion;
 import com.denizenscript.denizen.objects.PlayerTag;
 import com.denizenscript.denizencore.utilities.ReflectionHelper;
 import com.denizenscript.denizencore.utilities.debugging.Debug;
@@ -12,6 +14,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
+import java.io.File;
 import java.lang.reflect.Field;
 import java.util.UUID;
 
@@ -101,7 +104,9 @@ public class DebugSubmit {
             // Gather other setting info
             boolean proxied = false;
             String modeSuffix = "";
-            if (Bukkit.getServer().spigot().getConfig().getBoolean("settings.bungeecord")) {
+            if (NMSHandler.getVersion().isAtLeast(NMSVersion.v26_4) && Denizen.supportsPaper ?
+                    YamlConfiguration.loadConfiguration(new File("config/paper-global.yml")).getBoolean("proxies.bungee-cord.enabled") :
+                    Bukkit.getServer().spigot().getConfig().getBoolean("settings.bungeecord")) {
                 modeSuffix = " (BungeeCord)";
                 proxied = true;
             }
